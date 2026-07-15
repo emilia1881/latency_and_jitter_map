@@ -1,0 +1,3 @@
+Target: 8.8.8.8 | Status: Success | Latency: 32 ms
+Target: 1.1.1.1 | Status: Success | Latency: 32 ms
+Target: 9.9.9.9 | Status: Success | Latency: 16 ms

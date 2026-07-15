@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Latency & Jitter Map</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #1e1e2e; color: #cdd6f4; }
+        h1 { color: #89b4fa; text-align: center; }
+        .container { max-width: 800px; margin: auto; background: #313244; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border-bottom: 1px solid #45475a; text-align: left; }
+        th { background-color: #89b4fa; color: #1e1e2e; font-weight: bold; }
+        .high-latency { color: #f38ba8; font-weight: bold; }
+        .normal-latency { color: #a6e3a1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Global Node Dashboard</h1>
+        <p style="text-align: center;">Live Ping Results from Local OS Nodes</p>
+        
+        <table>
+            <tr>
+                <th>Timestamp</th>
+                <th>Target IP</th>
+                <th>Latency</th>
+                <th>Jitter</th>
+            </tr>
+            {% for result in results %}
+            <tr>
+                <td>{{ result.timestamp|date:"Y-m-d H:i:s" }}</td>
+                <td>{{ result.target_ip }}</td>
+                <td class="{% if result.latency > 95 %}high-latency{% else %}normal-latency{% endif %}">
+                    {{ result.latency }} ms
+                </td>
+                <td>{{ result.jitter }} ms</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center;">No ping data received yet. Run your Python Node Manager!</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
